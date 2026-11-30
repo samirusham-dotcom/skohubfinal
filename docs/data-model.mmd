@@ -1,0 +1,21 @@
+erDiagram
+  SHIFT ||--o{ STATE : has
+  SHIFT ||--o{ MESSAGE : has
+  SHIFT ||--o{ NOTE : has
+  SHIFT ||--|| QUALITY : summarizes
+  SHIFT ||--o{ CYCLE : records
+  SHIFT ||--o{ PLANNED_BREAK : schedules
+  SHIFT {
+    string machine_id
+    string shift_id
+    int planned_seconds
+    float ideal_cycle_s
+    int active_cavities
+    int target_good
+  }
+  STATE { string record_id string state datetime start datetime end }
+  MESSAGE { string record_id datetime time string message }
+  NOTE { string record_id datetime start datetime end string comment }
+  QUALITY { int produced int rejected string scope }
+  CYCLE { int cycle_no float duration_s int produced }
+  PLANNED_BREAK { datetime start datetime end }
